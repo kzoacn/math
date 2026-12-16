@@ -2,6 +2,12 @@
 
 AI-assisted proposal for review by Panu Horsmalahti ([source](https://github.com/panuhorsmalahti/ecdlp-cm-lhalf-improvements/tree/7ef2c06), MIT, copyright 2026 Panu Horsmalahti). It uses [Zhang v1](https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1), specifically the component arguments in `hexagon-source.zip`. The final statement of Theorem 1.2 alone would not imply this result. The source filenames below identify exactly which arguments are imported. We assume their correctness, including the numerical error analysis and single-tape simulation. No independent proof of those results or implementation of the analytic evaluator is claimed.
 
+## Related work and priority
+
+Raullen Chai and Xinxin Fan [describe the same core CM idea](https://github.com/raullenchai/open-research/blob/main/secp256k1-lhalf/paper/secp256k1_lhalf_short_note.pdf). The [earliest version I found](https://github.com/raullenchai/open-research/blob/48bc2113690b76d8c83e9da44a8091b5ab44fcdf/secp256k1-lhalf/paper/secp256k1_lhalf_short_note.pdf) has a [Git commit timestamp](https://github.com/raullenchai/open-research/commit/48bc2113690b76d8c83e9da44a8091b5ab44fcdf) of **16 December 2026, 04:58:22 UTC**, earlier than [my first repository commit](https://github.com/panuhorsmalahti/ecdlp-cm-lhalf-improvements/commit/d0ed40e) at **15:54:59 UTC** that day. These timestamps document the repository history, not private discovery dates.
+
+Both constructions express Frobenius minus identity using two CM coefficients of size O(√p), apply net covariance on the smooth curve and shorten the quotient chain to target the same √6 constant. **I make no priority claim for that improvement.** The contribution offered for review here is an explicit signed Ward telescope, a rank-four evaluation and regularization argument, and a detailed check of the downstream cost assumptions.
+
 ## Proposed gate
 
 For ordinary $`j=0`$ use $`\phi(x,y)=(\beta x,y)`$ with $`\beta`$ of order three. For ordinary $`j=1728`$ use $`\phi(x,y)=(-x,\beta y)`$ with $`\beta^2=-1`$. On each pair of indices the respective actions are $`J(u,v)=(-v,u-v)`$ and $`J(u,v)=(-v,u)`$. Use columns $`(P,\phi P)`$ for order and append $`(Q,\phi Q)`$ for search. Keep the scalar indices $`(i,0)`$ and $`(i,0,-1,0)`$.
