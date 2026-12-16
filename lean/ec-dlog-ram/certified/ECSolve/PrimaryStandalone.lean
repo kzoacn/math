@@ -38,12 +38,12 @@ theorem primaryBase_iff (D : CurveInput) :
 
 theorem primaryOnly_none (D : CurveInput) : primaryOnly D = none ↔ ¬ PrimaryBase D := by
   rw [primaryOnly,primaryBase_iff]
-  split <;> simp_all
+  (try dsimp only); split <;> simp_all
 
 theorem primaryOnly_some (D : CurveInput) (z : Answer) :
     primaryOnly D = some z ↔ PrimaryBase D ∧ Correct D.P D.Q z := by
   rw [primaryOnly,primaryBase_iff]
-  split
+  (try dsimp only); split
   next hh =>
     have hr := solve_correct D.presentation.prime_p D.smooth D.presentation.read_cast hh D.Q
     have hc : Correct D.P D.Q (solve D.p (D.q.size+1) D.presentation.read D.P D.Q) :=

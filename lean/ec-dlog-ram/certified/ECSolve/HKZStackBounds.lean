@@ -107,7 +107,8 @@ theorem frame_width {G : QMat N} {H : QMat (n+3)} {x : Step (n+3)}
   have hu := stack_change hc hg (ht.height (hc.height (height_of_width hg))).diag
   have hs : n.size ≤ n := Nat.size_le.mpr Nat.lt_two_pow_self
   have hb : last.toNat.size ≤ 1 := Nat.size_le.mpr (by have := Bool.toNat_le last; omega)
-  simp only [frame, Tree.width, slot]
+  have he : encode last = Tree.num last.toNat := rfl
+  simp only [frame, he, Tree.width, slot]
   omega
 
 theorem room_child {G : QMat N} {H : QMat (n+3)} {x : Step (n+3)}

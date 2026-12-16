@@ -458,6 +458,7 @@ theorem factor_mode (z : ℂ) (t : ι → ℂ) (W : Matrix ι ι ℂ)
   rw [zero_add,zero_sub] at h
   linear_combination -h
 
+set_option maxHeartbeats 800000 in
 theorem poisson_slice {z : ℂ} (hz : 0 < z.im) (t : ι → ℂ) (W : Matrix ι ι ℂ)
     (a w : ℝ) (c u : ι → ℝ) (y : ι → ℤ) :
     (∑' n, summand (period z t W) (pair a c) (pair w u) (pair n y)) =
@@ -465,7 +466,7 @@ theorem poisson_slice {z : ℂ} (hz : 0 < z.im) (t : ι → ℂ) (W : Matrix ι 
       ∑' j, summand (after z t W) (pair w c) (pair (-a) u) (pair j y)) := by
   simp_rw [factor_original]
   rw [tsum_mul_left,one_dimensional hz,mul_left_comm]
-  congr 1
+  apply congrArg (fun x : ℂ => (1 / root z) * x)
   rw [← tsum_mul_left,← tsum_mul_left]
   exact tsum_congr (factor_mode z t W a w c u y)
 
@@ -565,7 +566,6 @@ theorem Pos.basis {T : Matrix ι ι ℂ} (hT : Pos T)
     intro he
     apply hv
     have h' := congrArg ((realMat U)⁻¹ *ᵥ ·) he
-    dsimp only at h'
     rwa [mulVec_mulVec,nonsing_inv_mul _ (det_unit_real U hu),one_mulVec,mulVec_zero] at h'
   rw [im_congruence,← mulVec_mulVec,← mulVec_mulVec,
     dotProduct_mulVec,← mulVec_transpose,Matrix.transpose_transpose]
@@ -760,7 +760,7 @@ lemma eval_basis (T : Matrix ι ι ℂ) (U : Matrix ι ι ℤ) (hu : IsUnit U.de
 
 lemma eval_shift (T : Matrix ι ι ℂ) (H : Matrix ι ι ℤ) (hh : Hᵀ=H) (p : State ι) :
     eval T p = eval (T-complexMat H) (moveShift H p) := by
-  simpa only [one_mul] using shift_full T p.a p.w 1 p.φ H hh
+  simpa only [one_mul] using! shift_full T p.a p.w 1 p.φ H hh
 
 /-- Relation of two endpoints. D is the squared displacement in the
 metric preserved by the reduction. -/

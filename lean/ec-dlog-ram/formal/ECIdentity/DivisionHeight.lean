@@ -466,7 +466,7 @@ theorem one (u : ℕ) : Homogeneous u (1 : Poly ι) 0 := by
   intro j v hv
   cases j with
   | zero =>
-    rw [coeff_one_zero] at hv
+    rw [coeff_one, if_pos rfl] at hv
     have hv' := MvPolynomial.mem_support_iff.mpr hv
     rw [MvPolynomial.support_one, mem_singleton] at hv'
     simp [hv']
@@ -479,7 +479,7 @@ theorem indet (u : ℕ) : Homogeneous u (X : Poly ι) 2 := by
     have hv' := MvPolynomial.mem_support_iff.mpr hv
     rw [MvPolynomial.support_one, mem_singleton] at hv'
     simp [hv', h]
-  · simp [coeff_X, Ne.symm h] at hv
+  · simp [coeff_X, h] at hv
 
 theorem natural (u k : ℕ) : Homogeneous u (k : Poly ι) 0 := by
   induction k with

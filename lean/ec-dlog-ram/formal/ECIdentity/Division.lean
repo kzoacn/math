@@ -51,8 +51,11 @@ theorem eval_psi_odd {E : WeierstrassCurve R} {x y : R}
   rw [E.Ψ_ofNat, if_neg (Nat.not_even_iff_odd.mpr hb), mul_one] at h
   have he := congrArg (AdjoinRoot.evalEval (p := E.toAffine.polynomial)
     (x := x) (y := y) heq) h
-  simpa only [WeierstrassCurve.Affine.CoordinateRing.mk, AdjoinRoot.evalEval_mk,
-    Polynomial.evalEval_C] using he
+  change AdjoinRoot.evalEval heq (AdjoinRoot.mk E.toAffine.polynomial (E.ψ b)) = AdjoinRoot.evalEval heq (AdjoinRoot.mk E.toAffine.polynomial (C (E.preΨ' b))) at he
+  have he₁ := AdjoinRoot.evalEval_mk (p := E.toAffine.polynomial) (x := x) (y := y) heq (E.ψ b)
+  have he₂ := AdjoinRoot.evalEval_mk (p := E.toAffine.polynomial) (x := x) (y := y) heq (C (E.preΨ' b))
+  rw [Polynomial.evalEval_C] at he₂
+  exact he₁.symm.trans (he.trans he₂)
 
 /-- The homogeneous form in the numerator and the squared denominator. -/
 def form (E : WeierstrassCurve R) (b : ℕ) (X Z : R) : R :=
@@ -192,7 +195,7 @@ theorem Generic.extended_spec (g : Generic E W e x ι)
     {u : R} (hu : W (e+e) * u = 1) (b : ℕ) :
     (∀ v, W (b • v) = W v * extended E W e x u b v) ∧ extended E W e x u b 0 = b := by
   induction b using Nat.strong_induction_on with
-  | h b ih =>
+  | ind b ih =>
     by_cases hb : b = 0
     · subst b
       constructor

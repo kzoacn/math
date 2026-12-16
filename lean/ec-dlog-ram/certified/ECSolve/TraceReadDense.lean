@@ -48,7 +48,7 @@ theorem coeff_cons_zero (a : K) (p : List K) : (decode (a :: p)).coeff 0 = a := 
 
 theorem coeff_cons_succ (a : K) (p : List K) (i : ℕ) :
     (decode (a :: p)).coeff (i + 1) = (decode p).coeff i := by
-  rw [decode_cons, coeff_add, coeff_X_mul, coeff_C_ne_zero (Nat.succ_ne_zero _), zero_add]
+  simp [decode_cons, coeff_add, coeff_X_mul, coeff_C]
 
 theorem coeff_vanish (p : List K) (i : ℕ) (h : p.length ≤ i) : (decode p).coeff i = 0 := by
   induction p generalizing i with

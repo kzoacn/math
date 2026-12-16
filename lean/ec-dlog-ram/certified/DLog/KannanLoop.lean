@@ -147,9 +147,9 @@ theorem loop_analysis (hp : Planar) {red : QMat (n+2) → Step (n+2)} (hr : Corr
     · have hpos := Real.logb_nonneg (by norm_num : (1 : ℝ) < 2)
         (one_le_ratio (hg.change hx))
       refine ⟨0, Failures.nil hpos, ?_, Or.inr ?_⟩
-      · rw [loopWork, if_pos h, Nat.add_zero]
+      · rw [loopWork]; dsimp only; rw [if_pos h, Nat.add_zero]
         simpa only [Nat.cast_zero, zero_add, one_mul] using hcost
-      · rw [improve, if_pos h]
+      · rw [improve]; (try dsimp only); rw [if_pos h]
         exact ⟨hyf, hy, ht, h⟩
     · let z := shorten G y
       have hz : IsUnit z.matrix := shorten_unit G hy
@@ -164,9 +164,9 @@ theorem loop_analysis (hp : Planar) {red : QMat (n+2) → Step (n+2)} (hr : Corr
         Real.logb 2 (ratio (change H (pair H))) ≤ Real.logb 2 (ratio H) - 1/8 at inc
       rw [← heq, hr₀] at inc
       refine ⟨m+1, trace.prepend inc.1 inc.2, ?_, ?_⟩
-      · rw [loopWork, if_neg h, Nat.cast_add, Nat.cast_succ]
+      · rw [loopWork]; dsimp only; rw [if_neg h, Nat.cast_add, Nat.cast_succ]
         exact (add_le_add hcost hfee).trans_eq (by ring)
-      · rw [improve, if_neg h]
+      · rw [improve]; (try dsimp only); rw [if_neg h]
         exact hext.imp (congrArg Nat.succ) id
 
 /-- The polynomial loop limit is never exhausted. In fact the total

@@ -75,11 +75,11 @@ theorem steps_rate (hd : Tuning d t) (hk : 0 < k) :
   have hc := ((hw.add ((ScaleRate.const 3 (by decide)).mul hs)).add
     (ScaleRate.const 32 (by decide))).pow k
   simpa only [steps,zero_add,max_self,mul_zero,max_eq_right hf,max_eq_left hf,
-    max_eq_right hle] using (ha.add hb).add hc
+    max_eq_right hle] using! (ha.add hb).add hc
 
 theorem multi_rate (hd : Tuning d t) (hk : 0 < k) :
     ScaleRate (multiSteps d a k) (k * factor t) := by
-  simpa only [multiSteps,zero_add] using
+  simpa only [multiSteps,zero_add] using!
     (ScaleRate.const 6 (by decide)).mul (steps_rate a hd hk)
 
 theorem single_rate (hd : Tuning d t) (hk : 0 < k) :
@@ -91,7 +91,7 @@ theorem single_rate (hd : Tuning d t) (hk : 0 < k) :
   have h := ((ScaleRate.const 3 (by decide)).mul hs).mul
     ((hw.add hs).add (ScaleRate.const 3 (by decide)))
   rw [two_mul]
-  simpa only [singleSteps,zero_add,max_self,max_eq_right hp,max_eq_left hp] using h
+  simpa only [singleSteps,zero_add,max_self,max_eq_right hp,max_eq_left hp] using! h
 
 end Rates
 

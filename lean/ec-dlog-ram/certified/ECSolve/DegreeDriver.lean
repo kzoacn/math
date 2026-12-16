@@ -69,8 +69,8 @@ theorem payload_y (H : D.Realizes p) {z : Col d → K} (hz : Chart.Seeds z (firs
   by_cases hi : i = first hd
   · subst i
     simp only [H.anchor_y, Family.Data.y₀, family, if_true]
-  simp only [Family.Data.y₀, family, if_neg hi]
-  exact H.y_eq i
+  simp only [Family.Data.y₀, family]
+  exact (H.y_eq i).trans (ite_eq_right hi).symm
 
 omit [DecidableEq K] in
 theorem branch_signs (T : Family.Data (Col d) K) (ε : Signs d) :

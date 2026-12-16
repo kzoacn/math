@@ -21,7 +21,7 @@ abbrev Ring (ι K : Type*) := K × ((ι → Bool) → PowerSeries K)
 variable {ι K : Type*} [Field K] (y₀ : ι → K) (Y : ι → Bool → K⟦X⟧)
 
 def vars : Height.Vars ι K (Ring ι K) where
-  C := (RingHom.id K).prod (Pi.ringHom fun _ => C)
+  C := (RingHom.id K).prod (RingHom.pi fun _ => C)
   t := (1, fun _ => X)
   y i := (y₀ i, fun ε => Y i (ε i))
 

@@ -30,7 +30,7 @@ theorem stripLoop_bounds (l n k : ℕ) :
   | zero => exact ⟨le_rfl,le_rfl⟩
   | succ k ih =>
     rw [stripLoop]
-    split
+    (try dsimp only); split
     · exact ⟨Nat.succ_le_succ ih.1,(Nat.div_le_self _ _).trans ih.2⟩
     exact ⟨ih.1.trans k.le_succ,ih.2⟩
 
@@ -42,7 +42,7 @@ theorem stripLoop_spec (l n k : ℕ) :
   | succ k ih =>
     dsimp only at ih ⊢
     rw [stripLoop]
-    split
+    (try dsimp only); split
     next hd =>
       have hv := Nat.dvd_iff_mod_eq_zero.mpr hd
       exact ⟨by simpa only [pow_succ,Nat.mul_assoc,Nat.mul_div_cancel' hv] using ih.1,

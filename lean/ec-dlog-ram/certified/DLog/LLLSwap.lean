@@ -257,6 +257,7 @@ private theorem sweep_drop {δ : ℚ} (hδ : δ ≤ 1) {G : QMat n} (hg : Valid 
       simp only [tabulate_eq] at hv
       change firstViolation δ G c (sweep δ T).violation = some (i, j) at hv
       rw [firstViolation] at hv
+      dsimp only at hv
       split at hv
       · rename_i ht
         obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Option.some.inj hv)

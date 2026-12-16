@@ -216,7 +216,7 @@ private theorem divideOnce_remAux (n : ℕ) (a b : List k) :
   | zero => rfl
   | succ n ih =>
     rw [Dense.remAux, Dense.remAux]
-    split
+    (try dsimp only); split
     · rename_i h
       exact if_pos h
     · exact ih _

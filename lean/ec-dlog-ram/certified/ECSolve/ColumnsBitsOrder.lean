@@ -60,11 +60,11 @@ theorem indices_get (i : Col d) :
   cases i with
   | inl i =>
     unfold indices
-    rw [List.getElem_append_left (by simp [slot]), List.getElem_map, List.getElem_finRange]
+    erw [List.getElem_append_left (by simp [slot]), List.getElem_map, List.getElem_finRange]
     rfl
   | inr i =>
     unfold indices
-    rw [List.getElem_append_right (by simp [slot]), List.getElem_map, List.getElem_finRange]
+    erw [List.getElem_append_right (by simp [slot]), List.getElem_map, List.getElem_finRange]
     simp [slot]
 
 end Order

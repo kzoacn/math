@@ -1,11 +1,12 @@
 name = "ec_solve"
+allowNonModules = true
 version = "0.1.0"
 defaultTargets = ["ECSolve"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "5450b53e5ddc75d46418fabb605edbf36bd0beb6"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "ECIdentity"

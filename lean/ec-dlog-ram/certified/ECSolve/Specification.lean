@@ -1,7 +1,7 @@
 import ECSolve.PrimaryInput
 import Mathlib.Computability.TuringMachine.PostTuringMachine
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Real.Sqrt
+import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # The problem at the input and output tapes

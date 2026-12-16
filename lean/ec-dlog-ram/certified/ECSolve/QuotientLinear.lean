@@ -292,7 +292,7 @@ def step (cs : List I) (r : I → K) (vs : List (Column I K)) : List (Column I K
 
 theorem step_eq (cs : List I) (r : I → K) (vs : List (Column I K)) :
     step cs r vs = eliminate cs r vs := by
-  rw [step, pick_scores, scores, List.map_map]
+  rw [step]; dsimp only; rw [pick_scores, scores, List.map_map]
   rfl
 
 /-- No access to the original coefficient function occurs after this

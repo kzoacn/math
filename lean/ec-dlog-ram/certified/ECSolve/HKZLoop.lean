@@ -143,6 +143,7 @@ private theorem exit_state {G : QMat (n+3)} {x : Step (n+3)} (hl : Loop G f x)
   | zero => simp [improve] at hs
   | succ f ih =>
     rw [improve] at hs ⊢
+    dsimp only at hs ⊢
     split at hs
     · rename_i ht
       exact ⟨f, x, hl, ht, by rw [if_pos ht]; rfl⟩

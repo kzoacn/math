@@ -30,7 +30,7 @@ theorem vector_denom (x : Ax d → ℚ) (hx : (encode x).width ≤ H) :
   · exact Finset.prod_pos (fun i _ => (x i).den_pos)
   · rw [vectorDen, pow_mul, ← axes_card (d := d), ← Finset.card_univ,
       ← Finset.prod_const]
-    apply Finset.prod_le_prod (fun _ _ => Nat.zero_le _)
+    apply Finset.prod_le_prod₀ (fun _ _ => Nat.zero_le _)
     intro i _
     exact (RatBound.of_width (x i)).den.trans (Nat.pow_le_pow_right (by decide)
       ((axis_entry_width x i).trans hx))

@@ -327,6 +327,7 @@ theorem aux_eq (hm : (poly cs).Monic) (hd : (poly cs).natDegree = d) (n : ℕ) (
   | zero => rfl
   | succ n ih =>
     rw [aux,Dense.remAux]
+    dsimp only
     rw [step_eq hm hd,ih,Dense.top_spec cs]
     change (poly cs).leadingCoeff = 1 at hm
     simp [hm,hd]

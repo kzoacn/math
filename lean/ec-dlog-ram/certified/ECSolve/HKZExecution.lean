@@ -42,13 +42,13 @@ theorem charge_split (G : QMat (n+3)) :
 theorem loop_charge_yes {G : QMat (n+3)} {x : Step (n+3)} (h : accepted G (body G x)) :
     loopCharge G (f+1) x = childCharge G x := by
   simp only [accepted, body] at h
-  rw [loopCharge, loopWork, if_pos h, add_zero]
+  rw [loopCharge, loopWork]; dsimp only; rw [if_pos h, add_zero]
   rfl
 
 theorem loop_charge_no {G : QMat (n+3)} {x : Step (n+3)} (h : ¬accepted G (body G x)) :
     loopCharge G (f+1) x = childCharge G x + loopCharge G f (shorten G (body G x)) := by
   simp only [accepted, body] at h
-  rw [loopCharge, loopWork, if_neg h]
+  rw [loopCharge, loopWork]; dsimp only; rw [if_neg h]
   rfl
 
 theorem extra_yes {G : QMat (n+3)} (h : finalNeeded G) :

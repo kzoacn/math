@@ -124,7 +124,7 @@ theorem scaledTime_rate (p a k : ℕ) : ScaleRate (scaledTime p a k) (max 1 (k :
   have hmain := ((hw.add ScaleRate.exponential).add (ScaleRate.const 5 (by decide))).pow k
   have h := (hpre.add hexp).add hmain
   simpa only [scaledTime, runCost, mul_zero, mul_one, max_self, zero_add,
-    max_eq_right zero_le_one, max_eq_left zero_le_one] using h
+    max_eq_right zero_le_one, max_eq_left zero_le_one] using! h
 
 theorem scaledTime_ratio (p a k : ℕ) :
     Tendsto (fun q => log (scaledTime p a k (bitSpan q)) / lScale q)

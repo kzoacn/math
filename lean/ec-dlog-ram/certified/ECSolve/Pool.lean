@@ -30,7 +30,7 @@ theorem index_injective {i j : ℕ} (hi : i < B.q) (hj : j < B.q)
     funext v
     apply Fin.ext
     rw [← B.index_digit i hi v, ← B.index_digit j hj v, h]
-  simpa only [number_digits] using congrArg number he
+  exact (number_digits hi).symm.trans ((congrArg number he).trans (number_digits hj))
 
 def pool (n : ℕ) : List B.K := (List.range n).map B.atIndex
 

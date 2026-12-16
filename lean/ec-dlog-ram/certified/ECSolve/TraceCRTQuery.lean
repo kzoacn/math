@@ -15,7 +15,7 @@ theorem scan_fst (q : ℕ) (f g : ℕ → ℕ) (k : ℕ) :
   | zero => rfl
   | succ k ih =>
     rw [scan, scan]
-    rw [ih]
+    dsimp only; rw [ih]
     split <;> simp only [ih]
 
 /-- A request of index k is made precisely when this guard is true and
@@ -112,7 +112,7 @@ theorem liftDigit_le (m x ℓ v k : ℕ) : liftDigit m x ℓ v k ≤ x + m * k :
   | zero => exact Nat.zero_le _
   | succ k ih =>
     rw [liftDigit, Nat.mul_succ]
-    split <;> omega
+    (try dsimp only); split <;> omega
 
 theorem liftDigit_lt {m x ℓ : ℕ} (hx : x < m) (hl : 0 < ℓ) (v : ℕ) :
     liftDigit m x ℓ v ℓ < m * ℓ := by
@@ -121,7 +121,7 @@ theorem liftDigit_lt {m x ℓ : ℕ} (hx : x < m) (hl : 0 < ℓ) (v : ℕ) :
   | succ ℓ =>
     rw [liftDigit]
     have hu := lift_lt hx (Nat.lt_succ_self ℓ)
-    split
+    (try dsimp only); split
     · exact hu
     · exact (liftDigit_le _ _ _ _ _).trans_lt hu
 

@@ -626,7 +626,7 @@ def endDigits (w : Word B d) (j : ℕ) : Word B d :=
 
 theorem endDigits_expand (w : Word B d) (j : ℕ) :
     expand B (fun i => (endDigits w j i).val) = endpoint w j := by
-  rw [expand, ← number_sum, endDigits, number_digits]
+  rw [expand, ← number_sum, endDigits]; exact number_digits _
 
 theorem admissible_digits {w : Word B d} {m u : ℕ} (h : Admissible w m u) :
     u ≤ 2 ∧ ∃ a : Fin d → ℕ, (∀ i, a i ≤ 2*B) ∧ expand B a = m := by
@@ -1012,7 +1012,7 @@ theorem factor_sizes (hB : Odd B) {w : Word B d} {j : ℕ}
       1 + (range b.2).card ≤ d := by
   obtain ⟨h₀,h₁,h₂,_⟩ := piece_bound hj
   refine ⟨⟨h₀,h₂,h₁⟩, ⟨by omega,hB⟩, ordinary_count w hj, ?_⟩
-  dsimp only
+
   rw [piece_eq hj, card_range]
   exact quotient_count _ hj
 

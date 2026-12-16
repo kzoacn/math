@@ -58,7 +58,9 @@ theorem sweep_none_succ {G : QMat (n + 2)} {δ : ℚ} (h : (sweep δ G).violatio
     let z := (-round (G 0 1 / G 0 0) : ℤ)
     δ * G 0 0 ≤ G 1 1 + (z : ℚ) * (2 * G 0 1 + z * G 0 0) ∧
       (sweep δ (project G (coefficients G))).violation = none := by
-  rw [sweep, tabulate_eq] at h
+  rw [sweep] at h
+  dsimp only at h
+  rw [tabulate_eq] at h
   simp only [firstViolation, correction_zero, coefficients, DLog.FastMatrix.get_ofFn,
     Fin.succ_zero_eq_one] at h
   split at h

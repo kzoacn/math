@@ -1,3 +1,4 @@
+import Mathlib.Tactic.IntervalCases
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Data.Nat.Log
 import Mathlib.Data.Int.Basic
@@ -82,9 +83,11 @@ theorem start {p q : Idx} (hp : Bounded 0 p) (h : child p q) : Middle q := by
     simp only [Middle,up,down,right,left] <;> split_ifs <;> omega
 
 theorem inner {p q : Idx} (hp : Middle p) (h : child p q) : small q = true := by
-  unfold Middle at hp
-  rcases h with rfl|rfl|rfl|rfl|rfl|rfl <;>
-    simp only [small,decide_eq_true_eq,up,down,right,left] <;> split_ifs <;> omega
+  obtain ⟨m,k⟩ := p
+  simp only [Middle] at hp
+  have hb : (m = 0 ∧ -5 ≤ k ∧ k ≤ 5) ∨ ((m = 1 ∨ m = -1) ∧ -3 ≤ k ∧ k ≤ 3) := by omega
+  rcases hb with ⟨rfl,h₂,h₃⟩|⟨rfl|rfl,h₂,h₃⟩ <;>
+    interval_cases k <;> rcases h with rfl|rfl|rfl|rfl|rfl|rfl <;> decide
 
 def depth (p : Idx) := Nat.clog 2 (max p.1.natAbs p.2.natAbs)
 

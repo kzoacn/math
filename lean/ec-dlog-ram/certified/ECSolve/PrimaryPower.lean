@@ -114,7 +114,7 @@ theorem levels_reply (hl : 0 < l) (ord : addOrderOf P = l^b)
         rw [e] at hprev
         change Level P Q l b k u at hprev
         rw [Option.bind_some,advance]
-        split
+        (try dsimp only); split
         next htest => exact Level.step hprev hk (Nat.mod_lt _ hl) htest
         next htest =>
           apply PowerReply.missing hprev hk

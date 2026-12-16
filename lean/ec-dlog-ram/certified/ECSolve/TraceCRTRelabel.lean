@@ -184,7 +184,7 @@ theorem tapeTime_rate (p a k : ℕ) :
     ((hw.add h).add (ScaleRate.const 3 (by decide)))
   have hpos : (0 : ℝ) ≤ max 1 (k : ℝ) := le_trans zero_le_one (le_max_left _ _)
   rw [two_mul]
-  simpa only [mul_zero, zero_add, max_eq_left hpos, max_eq_right hpos] using ht
+  simpa only [mul_zero, zero_add, max_eq_left hpos, max_eq_right hpos] using! ht
 
 open Filter ECIdentity.Rate Real
 

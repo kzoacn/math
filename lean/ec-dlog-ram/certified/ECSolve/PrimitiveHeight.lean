@@ -72,13 +72,13 @@ private structure Bound (z : Fin n → ℤ) (i : Fin n) (l : List (Fin n)) (s : 
   rest : ∀ k q, q ≠ i → |s.2 k q| ≤ max 1 |z k|
 
 private theorem initial_bound (z : Fin n → ℤ) (i : Fin n) : Bound z i [] (z i, 1) := by
-  refine ⟨fun _ _ _ _ => one_apply, ?_, ?_, ?_⟩
+  refine ⟨fun _ _ _ _ => Matrix.one_apply, ?_, ?_, ?_⟩
   · intro j h _
     simp [h]
   · intro k
-    by_cases h : k = i <;> simp [one_apply, h]
+    by_cases h : k = i <;> simp [Matrix.one_apply, h]
   · intro k q _
-    by_cases h : k = q <;> simp [one_apply, h]
+    by_cases h : k = q <;> simp [Matrix.one_apply, h]
 
 private theorem Bound.advance {z : Fin n → ℤ} {i j : Fin n} {l : List (Fin n)}
     {s : ℤ × ZMat n} (h : Bound z i l s) (hj : j ∉ l) :

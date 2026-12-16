@@ -41,15 +41,15 @@ run_elab do
     "UnitPhase"]
   let env ← getEnv
   let allowed := [`propext, `Classical.choice, `Quot.sound]
-  let mut nModules := 0
-  let mut nConstants := 0
-  let mut nTheorems := 0
+  let mut nModules : Nat := 0
+  let mut nConstants : Nat := 0
+  let mut nTheorems : Nat := 0
   for mod in env.header.modules, data in env.header.moduleData do
     let id := mod.module
     let root := id.toString.takeWhile (· != '.')
     if !((["ECSolve", "DLog", "ECIdentity"] : List String).contains root.toString ||
         aux.contains id.toString) then continue
-    let mut thms := 0
+    let mut thms : Nat := 0
     for c in data.constants do
       if let .axiomInfo a := c then throwError "Project axiom {a.name}"
       if let .thmInfo _ := c then thms := thms + 1

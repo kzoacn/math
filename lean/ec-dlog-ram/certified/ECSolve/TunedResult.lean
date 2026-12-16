@@ -27,7 +27,7 @@ theorem factor_one : factor 1 = 1 := by norm_num [factor]
 theorem optimal : Optimal factor (√2) (√2 / 2) := by
   have h := envelope_balance (a := 1) (by positivity : 0 < √(2:ℝ))
     (by rw [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)];norm_num)
-  simpa only [factor,one_div] using h
+  simpa only [factor,one_div] using! h
 
 theorem decreased : factor (√2) < factor 1 := by
   rw [factor_one,optimal.value]
