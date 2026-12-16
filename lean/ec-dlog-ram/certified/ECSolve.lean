@@ -1,3 +1,4 @@
+import ECSolve.PaperSphereFields
 import ECSolve.Verification
 import ECSolve.ShortcutExamples
 
@@ -19,3 +20,5 @@ import ECSolve.ShortcutExamples
 #print axioms ECSolve.shortcut_steps
 #print axioms ECSolve.SizeRate.tableSize_ratio
 #print axioms ECSolve.SizeRate.tableSize_lt
+#print axioms ECSolve.FineDigits.Sphere.Binary.end_to_end
+#print axioms ECSolve.FineDigits.Sphere.Binary.all_fields
