@@ -33,3 +33,7 @@ name = "BinaryCM"
 
 [[lean_lib]]
 name = "BinaryPT"
+
+[[lean_lib]]
+name = "PolyTime"
+globs = ["PolyTime.+"]
