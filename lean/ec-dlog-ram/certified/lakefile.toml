@@ -1,0 +1,24 @@
+name = "ec_solve"
+allowNonModules = true
+version = "0.1.0"
+defaultTargets = ["ECSolve"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "ECIdentity"
+srcDir = "../formal"
+
+[[lean_lib]]
+name = "DLog"
+
+[[lean_lib]]
+name = "ThetaSupport"
+srcDir = "auxiliary"
+roots = ["Duplication", "DyadicFactor", "EntryBounds", "Enumeration", "FactorProduct", "FullSearch", "InverseRoot", "Moment", "PiSeries", "PoissonAlgebra", "RawCells", "RawMoment", "RootFactors", "Smoothing", "ThetaBits", "ThetaBox", "ThetaCoefficientBits", "ThetaEnumeration", "ThetaHKZ", "ThetaHeights", "ThetaMoment", "ThetaPoisson", "ThetaReduction", "ThetaSearchBits", "ThetaSize", "ThetaSmoothing", "ThetaStates", "UnitPhase"]
+
+[[lean_lib]]
+name = "ECSolve"
